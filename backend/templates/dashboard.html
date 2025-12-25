@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Agile Agrotech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(to bottom right, #0f1f47, #153e75, #1d6fa5);
+            color: white;
+        }
+
+        /* Navbar */
+        nav {
+            width: 100%;
+            padding: 20px 50px;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15,31,71,0.95);
+            z-index: 1000;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: #00eaff;
+        }
+
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media screen and (max-width: 900px) {
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                margin-top: 10px;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: white;
+            }
+
+            nav ul li {
+                padding: 10px 0;
+                border-top: 1px solid rgba(255,255,255,0.2);
+            }
+        }
+
+        .container {
+            padding-top: 130px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 0 40px;
+        }
+
+        @media screen and (max-width: 1000px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 650px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card Styling */
+        .card {
+            background: rgba(255,255,255,0.13);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: 0.4s;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.20);
+        }
+
+        .card i {
+            font-size: 45px;
+            color: #00eaff;
+            margin-bottom: 15px;
+        }
+
+        .card h3 { font-size: 22px; margin-bottom: 10px; }
+        .card p { font-size: 16px; }
+        
+        /* Remove blue link underline inside cards */
+        a.card-link {
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🌱 Agile Agrotech</div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul id="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/login">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Welcome to Your Dashboard</h1>
+
+        <div class="grid">
+
+            <a href="/plant-disease" class="card-link">
+                <div class="card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Plant Disease Detection</h3>
+                    <p>Upload leaf images to identify diseases instantly.</p>
+                </div>
+            </a>
+
+            <a href="/crop-yield" class="card-link">
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Crop Yield Prediction</h3>
+                    <p>Predict crop output using ML.</p>
+                </div>
+            </a>
+
+            <a href="/weed-detection" class="card-link">
+                <div class="card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Weed Detection</h3>
+                    <p>Detect harmful weeds using AI.</p>
+                </div>
+            </a>
+
+            <a href="/crop-ripeness" class="card-link">
+                <div class="card">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Ripeness Detection</h3>
+                    <p>Check crop maturity using images.</p>
+                </div>
+            </a>
+
+            <a href="/fertilizer-recommendation" class="card-link">
+                <div class="card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Fertilizer Recommendation</h3>
+                    <p>Get best fertilizers for your soil.</p>
+                </div>
+            </a>
+
+            <a href="/profile" class="card-link">
+                <div class="card">
+                    <i class="fas fa-user"></i>
+                    <h3>Your Profile</h3>
+                    <p>View or update your profile.</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

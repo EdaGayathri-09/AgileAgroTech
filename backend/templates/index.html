@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile Agrotech - Smart Farming</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #0f1f47, #153e75, #1d6fa5);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            padding: 20px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00eaff;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding-top: 150px;
+            padding-bottom: 100px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 700;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-top: 10px;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        /* CTA Buttons */
+        .btn-container {
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 2px solid #00eaff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #00eaff;
+            color: #0f1f47;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 70px 50px;
+        }
+
+        .feature-card {
+            width: 300px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.20);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #00eaff;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 20px;
+            text-align: center;
+            font-size: 15px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🌱 Agile Agrotech</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/login" style="color:#00eaff;font-weight:600;">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Smart Farming Powered by AI & Big Data</h1>
+        <p>Detect plant diseases, assess crop health, and improve yield—all from your browser.</p>
+
+        <div class="btn-container">
+            <a href="/login" class="btn">Get Started</a>
+            <a href="/signup" class="btn">Create Account</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <i class="fas fa-seedling"></i>
+            <h3>Disease Detection</h3>
+            <p>Upload a leaf image and instantly know the disease with remedies.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Smart Analytics</h3>
+            <p>View growth patterns, historical data, and environmental predictions.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-cloud-sun"></i>
+            <h3>Environmental Tracking</h3>
+            <p>Monitor conditions affecting crop health and yield.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-camera"></i>
+            <h3>Real-time Image Scan</h3>
+            <p>AI scans leaves to identify issues instantly.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-user-shield"></i>
+            <h3>Farmer-Friendly UI</h3>
+            <p>Simple, clean interface designed for all users.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-leaf"></i>
+            <h3>Crop Recommendation</h3>
+            <p>Get suggestions for fertilizers, treatment, and prevention.</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Agile Agrotech | Smart Farming for the Future
+    </footer>
+
+</body>
+</html>

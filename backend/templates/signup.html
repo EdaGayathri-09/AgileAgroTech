@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Agile Agrotech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #0f1f47, #153e75, #1d6fa5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .signup-box {
+            width: 450px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            animation: fadeIn 1s;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            background: #00eaff;
+            color: #0f1f47;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            color: #00eaff;
+            text-decoration: none;
+        }
+
+        .error {
+            color: #ff4c4c;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-box">
+        <h2>Sign Up</h2>
+
+        <!-- POST to /signup -->
+        <form action="/signup" method="POST">
+            <!-- Show error if username already exists -->
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button class="btn" type="submit">Sign Up</button>
+        </form>
+
+        <a class="link" href="/login">Already have an account? Login</a>
+    </div>
+
+</body>
+</html>

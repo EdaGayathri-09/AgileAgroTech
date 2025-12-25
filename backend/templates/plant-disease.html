@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection - Agile Agrotech</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(to bottom right, #0f1f47, #153e75, #1d6fa5);
+            color: white;
+        }
+
+        /* NAVBAR (same as dashboard) */
+        nav {
+            width: 100%;
+            padding: 20px 50px;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15,31,71,0.95);
+            z-index: 1000;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #00eaff;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            padding-top: 150px;
+            max-width: 700px;
+            margin: auto;
+            padding-bottom: 50px;
+        }
+
+        /* CARD BOX */
+        .box {
+            background: rgba(255,255,255,0.12);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.25);
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #00eaff;
+        }
+
+        p {
+            color: #e0e0e0;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] { display: none; }
+
+        .btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.4s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        .btn-green {
+            background-color: #00eaff;
+            color: #0f1f47;
+            font-weight: bold;
+        }
+
+        .btn-green:hover {
+            background-color: white;
+        }
+
+        #file-name {
+            display: block;
+            margin-top: 10px;
+            color: #00eaff;
+            font-weight: bold;
+        }
+
+        #result {
+            margin-top: 25px;
+            text-align: left;
+            color: #00eaff;
+            font-size: 18px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🌱 Agile Agrotech</div>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="box">
+
+            <h1><i class="fas fa-seedling"></i> Plant Disease Detection</h1>
+            <p>Upload a leaf image and get instant disease detection with AI.</p>
+
+            <form action="/plant-disease" method="POST" enctype="multipart/form-data">
+
+                <label for="file-input" class="btn">
+                    <i class="fas fa-upload"></i> Choose Image
+                </label>
+
+                <input type="file" id="file-input" name="file" accept="image/*" required>
+                <span id="file-name"></span>
+
+                <br><br>
+                <button type="submit" class="btn btn-green">
+                    <i class="fas fa-search"></i> Detect Disease
+                </button>
+            </form>
+
+            <div id="result">
+                {% if result %}
+                    <p><strong>Disease:</strong> {{ result }}</p>
+                    <p><strong>Suggestion:</strong> {{ suggestion }}</p>
+                {% endif %}
+            </div>
+
+            <br>
+            <a href="/dashboard" class="btn">← Back to Dashboard</a>
+
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const fileName = document.getElementById('file-name');
+
+        fileInput.addEventListener('change', () => {
+            fileName.textContent = fileInput.files[0]?.name || "";
+        });
+    </script>
+</body>
+</html>

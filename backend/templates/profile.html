@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Agile Agrotech</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(to bottom right, #0f1f47, #153e75, #1d6fa5);
+            color: white;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 20px 50px;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15,31,71,0.95);
+            z-index: 1000;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #00eaff;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            padding-top: 150px;
+            max-width: 650px;
+            margin: auto;
+            padding-bottom: 50px;
+        }
+
+        /* GLASS CARD */
+        .box {
+            background: rgba(255,255,255,0.12);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.25);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #00eaff;
+            text-align: center;
+        }
+
+        .profile-info {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-info p {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #e0e0e0;
+        }
+
+        strong {
+            color: #00eaff;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.4s;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        .btn-green {
+            background-color: #00eaff;
+            color: #0f1f47;
+            font-weight: bold;
+        }
+
+        .btn-green:hover {
+            background-color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width: 768px){
+            .container { padding: 20px; }
+            h1 { font-size: 26px; }
+            .profile-info p { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🌱 Agile Agrotech</div>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="box">
+
+            <h1><i class="fas fa-user-circle"></i> User Profile</h1>
+
+            <div class="profile-info">
+                <p><strong>Username:</strong> {{ username }}</p>
+                <p><strong>Email:</strong> {{ email }}</p>
+                <p><strong>Member Since:</strong> {{ joined_date }}</p>
+            </div>
+
+            <br>
+
+            <a href="/dashboard" class="btn">← Back to Dashboard</a>
+            <a href="/logout" class="btn btn-green">Logout</a>
+
+        </div>
+    </div>
+
+</body>
+</html>

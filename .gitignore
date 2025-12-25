@@ -1,0 +1,70 @@
+############################
+# Python / ML
+############################
+
+# Virtual environments
+venv/
+backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+############################
+# Trained ML Models (IMPORTANT)
+############################
+
+# Do NOT push trained models
+models/
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+############################
+# Datasets (Large files)
+############################
+
+# Uncomment if datasets are large
+# data/
+# dataset/
+
+############################
+# Logs & outputs
+############################
+
+logs/
+*.log
+
+############################
+# Frontend (React / Node)
+############################
+
+# Node modules
+node_modules/
+
+# Production build
+build/
+dist/
+
+############################
+# VS Code
+############################
+
+.vscode/
+
+############################
+# OS files
+############################
+
+.DS_Store
+Thumbs.db
