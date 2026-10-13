@@ -4,9 +4,13 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
 import os
 
+import sys
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 # Paths
-train_dir = "dataset/train"
-val_dir = "dataset/val"
+train_dir = "../dataset/plant-disease/train"
+val_dir = "../dataset/plant-disease/val"
 
 # Image size and batch size
 IMG_SIZE = 224
@@ -63,6 +67,11 @@ history = model.fit(
     validation_data=val_data,
     epochs=10
 )
+print(history.history)
+from graph_scripts.cnn_graphs import plot_accuracy, plot_loss
+
+plot_accuracy(history)
+plot_loss(history)
 
 # Create models folder if not exists
 os.makedirs("models", exist_ok=True)

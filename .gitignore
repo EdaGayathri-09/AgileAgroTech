@@ -4,57 +4,90 @@
 
 # Virtual environments
 venv/
+.venv/
 backend/venv/
+backend/.venv/
 
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Environment variables
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 ############################
-# Trained ML Models (IMPORTANT)
+# Trained ML Models
 ############################
 
-# Do NOT push trained models
 models/
+**/models/
 *.h5
+*.hdf5
 *.keras
 *.pt
 *.pth
 *.onnx
 *.pkl
+*.pickle
 *.joblib
+*.safetensors
 
 ############################
-# Datasets (Large files)
+# Datasets - DO NOT PUSH
 ############################
 
-# Uncomment if datasets are large
-# data/
-# dataset/
+# Ignore the entire dataset folder at the project root
+/dataset/
+
+# Also ignore common dataset folders elsewhere
+**/datasets/
+**/dataset/
 
 ############################
-# Logs & outputs
+# Logs and generated outputs
 ############################
 
 logs/
 *.log
+outputs/
+runs/
+lightning_logs/
+mlruns/
+checkpoints/
 
 ############################
 # Frontend (React / Node)
 ############################
 
-# Node modules
 node_modules/
+**/node_modules/
 
-# Production build
+# Production builds
 build/
 dist/
+frontend/build/
+frontend/dist/
+
+# Local environment files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+############################
+# Python tooling
+############################
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 ############################
 # VS Code
@@ -68,3 +101,5 @@ dist/
 
 .DS_Store
 Thumbs.db
+desktop.ini
+/dataset/
